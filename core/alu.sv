@@ -127,6 +127,108 @@ module alu
   end
 
   // ---------
+  // COMPLEX FIXED DIVISION (NORMALIZING)  <-- NEW
+  // ---------
+  logic signed [15:0] a_re, a_im;
+  logic        [31:0] shift_amount;
+
+  logic signed [31:0] re_ext, im_ext;
+  logic signed [31:0] re_shifted, im_shifted;
+  logic signed [31:0] re_prod, im_prod;
+  logic signed [31:0] re_round, im_round;
+  logic signed [15:0] re_out, im_out;
+
+  logic signed [31:0] fixdiv_result;
+
+  always_comb begin
+
+    // Extract operands
+    a_re = fu_data_i.operand_a[15:0];
+    a_im = fu_data_i.operand_a[31:16];
+
+    //Should be 14 (0xE) for FDIV(x,2) and 13 (0xD) for FDIV(x,4)
+    shift_amount = fu_data_i.operand_b[4:0];
+
+    // Sign extend
+    re_ext = {{16{a_re[15]}}, a_re};
+    im_ext = {{16{a_im[15]}}, a_im};
+
+    // Multiply via shift/sub
+    re_shifted = re_ext <<< shift_amount;
+    im_shifted = im_ext <<< shift_amount;
+
+    re_prod = re_shifted - re_ext;
+    im_prod = im_shifted - im_ext;
+
+    // Rounding
+    re_round = re_prod + 32'sd16384;
+    im_round = im_prod + 32'sd16384;
+
+    // Normalize back to Q15
+    re_out = re_round >>> 15;
+    im_out = im_round >>> 15;
+
+    // Pack result
+    fixdiv_result = {im_out, re_out};
+  end
+  
+  // ---------
+  // COMPLEX ADD/SUB (Q15 packed lanes)  <-- NEW
+  // ---------
+  logic signed [15:0] cx_a_re, cx_a_im;
+  logic signed [15:0] cx_b_re, cx_b_im;
+  logic signed [16:0] cxadd_re, cxadd_im;
+  logic signed [16:0] cxsub_re, cxsub_im;
+  logic signed [16:0] cxmp_re, cxmp_im;
+  logic signed [16:0] cxpm_re, cxpm_im;
+  
+  logic [31:0]        cxadd_result;
+  logic [31:0]        cxsub_result;
+  logic [31:0]        cxpm_result;
+  logic [31:0]        cxmp_result;
+
+  logic cxadd_overflow_re, cxadd_overflow_im, cxadd_overflow;
+  logic cxsub_overflow_re, cxsub_overflow_im, cxsub_overflow;
+
+  always_comb begin
+    cx_a_re = fu_data_i.operand_a[15:0];
+    cx_a_im = fu_data_i.operand_a[31:16];
+    cx_b_re = fu_data_i.operand_b[15:0];
+    cx_b_im = fu_data_i.operand_b[31:16];
+
+    // C_ADD(res, a, b): lane-wise signed add in SAMPPROD domain then truncate.
+    cxadd_re = $signed({cx_a_re[15], cx_a_re}) + $signed({cx_b_re[15], cx_b_re});
+    cxadd_im = $signed({cx_a_im[15], cx_a_im}) + $signed({cx_b_im[15], cx_b_im});
+
+    // C_SUB(res, a, b): lane-wise signed subtract in SAMPPROD domain then truncate.
+    cxsub_re = $signed({cx_a_re[15], cx_a_re}) - $signed({cx_b_re[15], cx_b_re});
+    cxsub_im = $signed({cx_a_im[15], cx_a_im}) - $signed({cx_b_im[15], cx_b_im});
+
+    // CXBFLY4PM
+    cxpm_re = $signed({cx_a_re[15], cx_a_re}) + $signed({cx_b_im[15], cx_b_im});
+    cxpm_im = $signed({cx_a_im[15], cx_a_im}) - $signed({cx_b_re[15], cx_b_re});
+
+    // CXBFLY4MP
+    cxmp_re = $signed({cx_a_re[15], cx_a_re}) - $signed({cx_b_im[15], cx_b_im});
+    cxmp_im = $signed({cx_a_im[15], cx_a_im}) + $signed({cx_b_re[15], cx_b_re});
+
+    // Results
+    cxadd_result   = {cxadd_im[15:0], cxadd_re[15:0]};
+    cxsub_result   = {cxsub_im[15:0], cxsub_re[15:0]};
+    cxpm_result    = {cxpm_im[15:0], cxpm_re[15:0]};
+    cxmp_result    = {cxmp_im[15:0], cxmp_re[15:0]};
+
+    // Signed 16-bit overflow detection proxy for CHECK_OVERFLOW analysis.
+    cxadd_overflow_re = (cxadd_re[16] ^ cxadd_re[15]);
+    cxadd_overflow_im = (cxadd_im[16] ^ cxadd_im[15]);
+    cxadd_overflow    = cxadd_overflow_re | cxadd_overflow_im;
+
+    cxsub_overflow_re = (cxsub_re[16] ^ cxsub_re[15]);
+    cxsub_overflow_im = (cxsub_im[16] ^ cxsub_im[15]);
+    cxsub_overflow    = cxsub_overflow_re | cxsub_overflow_im;
+  end
+
+  // ---------
   // Shifts
   // ---------
 
@@ -316,6 +418,14 @@ module alu
       SLL, SRL, SRA: result_o = (CVA6Cfg.IS_XLEN64) ? shift_result : shift_result32;
       // Comparison Operations
       SLTS, SLTU: result_o = {{CVA6Cfg.XLEN - 1{1'b0}}, less};
+      
+      // Complex add/sub/fixdiv operations  <-- NEW
+      CXADD:      result_o = cxadd_result;
+      CXSUB:      result_o = cxsub_result;
+      CXBFLY4PM:  result_o = cxpm_result;
+      CXBFLY4MP:  result_o = cxmp_result;
+      FIXDIV:     result_o = fixdiv_result;
+
       default: ;  // default case to suppress unique warning
     endcase
 
@@ -403,3 +513,4 @@ module alu
     end
   end
 endmodule
+

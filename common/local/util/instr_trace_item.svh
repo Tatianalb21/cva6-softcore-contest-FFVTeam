@@ -362,6 +362,16 @@ class instr_trace_item #(
             instr_tracer_pkg::C_ADDW:         s = this.printRInstr("c.addw");
             instr_tracer_pkg::C_NOP:          s = this.printMnemonic("c.nop");
             instr_tracer_pkg::C_EBREAK:       s = this.printMnemonic("c.ebreak");
+
+            // Custom Operations <-- NEW!!
+            instr_tracer_pkg::INSTR_CXMUL:      s = this.printRInstr("cxmul");
+            instr_tracer_pkg::INSTR_CXADD:      s = this.printRInstr("cxadd");
+            instr_tracer_pkg::INSTR_CXSUB:      s = this.printRInstr("cxsub");
+            instr_tracer_pkg::INSTR_CXBFLY4PM:  s = this.printRInstr("cxbfly4pm");
+            instr_tracer_pkg::INSTR_CXBFLY4MP:  s = this.printRInstr("cxbfly4mp");
+
+            instr_tracer_pkg::INSTR_FIXDIV:     s = this.printIInstr("fixdiv"); 
+
             default:                          s = this.printMnemonic("INVALID");
         endcase
 

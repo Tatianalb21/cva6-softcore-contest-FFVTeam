@@ -64,6 +64,17 @@ package instr_tracer_pkg;
   parameter INSTR_AND = {7'b0000000, 10'b?, 3'b111, 5'b?, riscv::OpcodeOp};
   parameter INSTR_MUL = {7'b0000001, 10'b?, 3'b???, 5'b?, riscv::OpcodeOp};
 
+  // CUSTOM OP <-- NEW!!
+  // Reg-Reg
+  parameter INSTR_CXMUL     = {7'b0000000, 10'b?, 3'b000, 5'b?, riscv::OpcodeCustom0};
+  parameter INSTR_CXADD     = {7'b0001000, 10'b?, 3'b101, 5'b?, riscv::OpcodeCustom0};
+  parameter INSTR_CXSUB     = {7'b0001000, 10'b?, 3'b100, 5'b?, riscv::OpcodeCustom0};
+  parameter INSTR_CXBFLY4PM = {7'b0000010, 10'b?, 3'b000, 5'b?, riscv::OpcodeCustom0};
+  parameter INSTR_CXBFLY4MP = {7'b0000010, 10'b?, 3'b001, 5'b?, riscv::OpcodeCustom0};
+  
+  // Reg-Imm
+  parameter INSTR_FIXDIV  = {17'b?, 3'b000, 5'b?, riscv::OpcodeCustom1};
+
   // OP32
   parameter INSTR_ADDW = {7'b0000000, 10'b?, 3'b000, 5'b?, riscv::OpcodeOp32};
   parameter INSTR_SUBW = {7'b0100000, 10'b?, 3'b000, 5'b?, riscv::OpcodeOp32};

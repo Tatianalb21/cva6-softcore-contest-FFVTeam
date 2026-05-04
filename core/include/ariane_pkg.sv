@@ -196,7 +196,9 @@ package ariane_pkg;
     FPU,        // 7
     FPU_VEC,    // 8
     CVXIF,      // 9
-    ACCEL       // 10
+    ACCEL,      // 10
+    // NEW FUNCTIONAL UNIT
+    CXMULT      // 11
   } fu_t;
 
   // Index of writeback ports
@@ -496,7 +498,16 @@ package ariane_pkg;
     BREV8,
     // Zip instructions
     UNZIP,
-    ZIP
+    ZIP,
+
+    // NEW Custom instructions
+    CXMUL,
+    CXADD,
+    CXSUB,
+    CXBFLY4PM,
+    CXBFLY4MP,
+    FIXDIV
+    
   } fu_op;
 
   function automatic logic op_is_branch(input fu_op op);

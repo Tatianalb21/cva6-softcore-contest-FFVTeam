@@ -46,10 +46,10 @@ package cva6_config_pkg;
   localparam CVA6ConfigMemTidWidth = 2;
 
   localparam CVA6ConfigWtDcacheWbufDepth = 2;
-
-  localparam CVA6ConfigNrScoreboardEntries = 4;
-
-  localparam CVA6ConfigNrLoadPipeRegs = 1;
+  // Increase scoreboard entries (4→8) to better hide latencies and reduce pipeline stalls
+  localparam CVA6ConfigNrScoreboardEntries = 8;
+  // Remove extra load pipeline register to eliminate 1-cycle load-to-use latency
+  localparam CVA6ConfigNrLoadPipeRegs = 0;
   localparam CVA6ConfigNrStorePipeRegs = 0;
   localparam CVA6ConfigNrLoadBufEntries = 1;
 
@@ -62,8 +62,8 @@ package cva6_config_pkg;
   localparam CVA6ConfigNrPMPEntries = 8;
 
   localparam CVA6ConfigPerfCounterEn = 0;
-
-  localparam config_pkg::cache_type_t CVA6ConfigDcacheType = config_pkg::HPDCACHE_WT;
+  // Switch D-cache from write-through to write-back to reduce memory traffic and write stalls (better for FFT butterfly patterns)
+  localparam config_pkg::cache_type_t CVA6ConfigDcacheType = config_pkg::HPDCACHE_WB;
 
   localparam CVA6ConfigMmuPresent = 0;
 

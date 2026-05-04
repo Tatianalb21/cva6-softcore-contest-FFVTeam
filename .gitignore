@@ -48,3 +48,15 @@ Bender.lock
 /tools/
 /util/gcc-toolchain-builder/src/
 /util/gcc-toolchain-builder/build/
+corev_apu/fpga/cva6_fpga.cache/
+corev_apu/fpga/cva6_fpga.hw/
+corev_apu/fpga/cva6_fpga.runs/
+corev_apu/fpga/cva6_fpga.xpr
+*.bin
+*.coe
+*.hex
+*.mem
+*.riscv
+*.D
+*.a
+util/gcc-toolchain-builder/gcc-13.1.0-baremetal/

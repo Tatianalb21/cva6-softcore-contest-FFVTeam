@@ -47,7 +47,7 @@ bmarks = \
 	helloworld \
 	helloworld_printf \
 	mnist \
-	fft
+	fft 
 
 #--------------------------------------------------------------------
 # Build rules

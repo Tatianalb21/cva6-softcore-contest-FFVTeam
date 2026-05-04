@@ -1185,6 +1185,42 @@ module decoder
             illegal_instr = 1'b1;
           end
         end
+            
+        // ----------------------------------
+        // Custom0 : Reg-Reg Custom Operations <-- NEW!!
+        // ----------------------------------
+    
+        riscv::OpcodeCustom0: begin
+          // Reg-Reg custom operations routed to MULT path.
+          instruction_o.fu  = (instr.rtype.funct7 == 7'b000_0000) ? MULT : ALU;
+          instruction_o.rs1 = instr.rtype.rs1;
+          instruction_o.rs2 = instr.rtype.rs2;
+          instruction_o.rd  = instr.rtype.rd;
+          unique case ({instr.rtype.funct7, instr.rtype.funct3})
+            {7'b000_0000, 3'b000}: instruction_o.op = ariane_pkg::CXMUL;
+            {7'b000_1000, 3'b101}: instruction_o.op = ariane_pkg::CXADD;
+            {7'b000_1000, 3'b100}: instruction_o.op = ariane_pkg::CXSUB;
+            {7'b000_0010, 3'b000}: instruction_o.op = ariane_pkg::CXBFLY4PM;
+            {7'b000_0010, 3'b001}: instruction_o.op = ariane_pkg::CXBFLY4MP;
+            default: illegal_instr = 1'b1;
+          endcase
+        end
+
+        // ----------------------------------
+        // Custom1 : Reg-Immediate Custom Operations <-- NEW!!
+        // ----------------------------------
+
+        riscv::OpcodeCustom1: begin
+          // FIXDIV immediate path: shift_amount is provided via I-immediate.
+          instruction_o.fu  = ALU;
+          imm_select        = IIMM;
+          instruction_o.rs1 = instr.itype.rs1;
+          instruction_o.rd  = instr.itype.rd;
+          unique case (instr.itype.funct3)
+            3'b000: instruction_o.op = ariane_pkg::FIXDIV;
+            default: illegal_instr = 1'b1;
+          endcase
+        end
 
         riscv::OpcodeOpFp: begin
           if (CVA6Cfg.FpPresent && fs_i != riscv::Off && ((CVA6Cfg.RVH && (!v_i || vfs_i != riscv::Off)) || !CVA6Cfg.RVH)) begin // only generate decoder if FP extensions are enabled (static)
