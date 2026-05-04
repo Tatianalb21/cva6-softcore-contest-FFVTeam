@@ -1,0 +1,52 @@
+kiss_fft took 181606 instructions and 261029 cycles
+
+[PROFILE] kf_bfly2
+calls=000000256
+total inst=000008448  total cycles=000019546
+avg_inst=000000033 avg_cyc=000000076
+peak_inst=000000033 peak_cyc=000000126
+min_inst=000000033 min_cyc=000000067
+
+[PROFILE] kf_bfly4
+calls=000000085
+total inst=000099700  total cycles=000115785
+avg_inst=000001172 avg_cyc=000001362
+peak_inst=000023968 peak_cyc=000027483
+min_inst=000000413 min_cyc=000000491
+
+[PROFILE] kf_work
+calls=000000341
+total inst=000191368  total cycles=000264817
+avg_inst=000000561 avg_cyc=000000776
+peak_inst=000032821 peak_cyc=000037995
+min_inst=000000151 min_cyc=000000264
+
+[PROFILE] kf_factor
+calls=000000000
+total inst=000000000  total cycles=000000000
+avg_inst=000000000 avg_cyc=000000000
+peak_inst=000000000 peak_cyc=000000000
+min_inst=000000000 min_cyc=000000000
+
+[PROFILE] kiss_fft_alloc
+calls=000000001
+total inst=000000207  total cycles=000000903
+avg_inst=000000207 avg_cyc=000000903
+peak_inst=000000207 peak_cyc=000000903
+min_inst=000000207 min_cyc=000000903
+
+[PROFILE] kiss_fft_stride
+calls=000000001
+total inst=000181452  total cycles=000260719
+avg_inst=000181452 avg_cyc=000260719
+peak_inst=000181452 peak_cyc=000260719
+min_inst=000181452 min_cyc=000260719
+
+[PROFILE] kiss_fft
+calls=000000001
+total inst=000181529  total cycles=000260869
+avg_inst=000181529 avg_cyc=000260869
+peak_inst=000181529 peak_cyc=000260869
+min_inst=000181529 min_cyc=000260869
+
+SUCCESS : fft result values correct

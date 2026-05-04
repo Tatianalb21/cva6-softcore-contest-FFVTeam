@@ -62,8 +62,8 @@ package cva6_config_pkg;
   localparam CVA6ConfigNrPMPEntries = 8;
 
   localparam CVA6ConfigPerfCounterEn = 0;
-  // Switch D-cache from write-through to write-back to reduce memory traffic and write stalls (better for FFT butterfly patterns)
-  localparam config_pkg::cache_type_t CVA6ConfigDcacheType = config_pkg::HPDCACHE_WB;
+
+  localparam config_pkg::cache_type_t CVA6ConfigDcacheType = config_pkg::HPDCACHE_WT;
 
   localparam CVA6ConfigMmuPresent = 0;
 

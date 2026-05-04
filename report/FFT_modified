@@ -1,0 +1,98 @@
+  880464ns    72939 M 80001cb8 0 a29ff06f j              pc + 4294965800      
+  880476ns    72940 M 80001cb8 0 a29ff06f j              pc + 4294965800      
+  880488ns    72941 M 800016e0 0 ff010113 addi           sp, sp, -16           sp  :zzzzzzzz8002f590 sp  :zzzzzzzz8002f5a0
+  880500ns    72942 M 800016e0 0 ff010113 addi           sp, sp, -16           sp  :zzzzzzzz8002f590 sp  :zzzzzzzz8002f590
+  880536ns    72945 M 800016e4 0 00812623 sw             s0, 12(sp)            s0  :zzzzzzzz8002f7e0 sp  :zzzzzzzz8002f590 VA: xxxxxxxx PA: 08002f59c
+  880548ns    72946 M 800016e4 0 00812623 sw             s0, 12(sp)            s0  :zzzzzzzz8002f7e0 sp  :zzzzzzzz8002f590 VA: xxxxxxxx PA: 08002f59c
+  880560ns    72947 M 800016e8 0 00912423 sw             s1, 8(sp)             s1  :zzzzzzzz8002f7e0 sp  :zzzzzzzz8002f590 VA: xxxxxxxx PA: 08002f598
+  880572ns    72948 M 800016e8 0 00912423 sw             s1, 8(sp)             s1  :zzzzzzzz8002f7e0 sp  :zzzzzzzz8002f590 VA: xxxxxxxx PA: 08002f598
+  880584ns    72949 M 800016ec 0 00269413 slli           s0, a3, 0x2           s0  :zzzzzzzz00000004 a3  :zzzzzzzz00000001
+  880596ns    72950 M 800016ec 0 00269413 slli           s0, a3, 0x2           s0  :zzzzzzzz00000004 a3  :zzzzzzzz00000001
+  880632ns    72953 M 800016f0 0 000044b7 lui            s1, 0x4               s1  :zzzzzzzz00004000
+  880644ns    72954 M 800016f0 0 000044b7 lui            s1, 0x4               s1  :zzzzzzzz00004000
+  880704ns    72959 M 800016f4 0 01212223 sw             s2, 4(sp)             s2  :zzzzzzzz8002f800 sp  :zzzzzzzz8002f590 VA: xxxxxxxx PA: 08002f594
+  880716ns    72960 M 800016f4 0 01212223 sw             s2, 4(sp)             s2  :zzzzzzzz8002f800 sp  :zzzzzzzz8002f590 VA: xxxxxxxx PA: 08002f594
+  880728ns    72961 M 800016f8 0 00850433 add            s0, a0, s0            s0  :zzzzzzzz8002f7e4 a0  :zzzzzzzz8002f7e0 s0  :zzzzzzzz00000004
+  880740ns    72962 M 800016f8 0 00850433 add            s0, a0, s0            s0  :zzzzzzzz8002f7e4 a0  :zzzzzzzz8002f7e0 s0  :zzzzzzzz8002f7e4
+  880752ns    72963 M 800016fc 0 00259593 slli           a1, a1, 0x2           a1  :zzzzzzzz00000400 a1  :zzzzzzzz00000100
+  880764ns    72964 M 800016fc 0 00259593 slli           a1, a1, 0x2           a1  :zzzzzzzz00000400 a1  :zzzzzzzz00000400
+  880848ns    72971 M 80001700 0 fff48913 addi           s2, s1, -1            s2  :zzzzzzzz00003fff s1  :zzzzzzzz00004000
+  880860ns    72972 M 80001700 0 fff48913 addi           s2, s1, -1            s2  :zzzzzzzz00003fff s1  :zzzzzzzz00004000
+  880896ns    72975 M 80001704 1 08068e63 beqz           a3, pc + 156          a3  :zzzzzzzz00000001
+  880908ns    72976 M 80001704 1 08068e63 beqz           a3, pc + 156          a3  :zzzzzzzz00000001
+  881304ns    73009 M 80001708 0 00051283 lh             t0, 0(a0)             t0  :zzzzzzzz00007fff a0  :zzzzzzzz8002f7e0 VA: xxxxxxxx PA: 08002f7e0
+  881316ns    73010 M 80001708 0 00051283 lh             t0, 0(a0)             t0  :zzzzzzzz00007fff a0  :zzzzzzzz8002f7e0 VA: xxxxxxxx PA: 08002f7e0
+  881376ns    73015 M 8000170c 0 00251303 lh             t1, 2(a0)             t1  :zzzzzzzz00000000 a0  :zzzzzzzz8002f7e0 VA: xxxxxxxx PA: 08002f7e2
+  881388ns    73016 M 8000170c 0 00251303 lh             t1, 2(a0)             t1  :zzzzzzzz00000000 a0  :zzzzzzzz8002f7e0 VA: xxxxxxxx PA: 08002f7e2
+  881424ns    73019 M 80001710 0 00041383 lh             t2, 0(s0)             t2  :zzzzzzzz00001bc6 s0  :zzzzzzzz8002f7e4 VA: xxxxxxxx PA: 08002f7e4
+  881436ns    73020 M 80001710 0 00041383 lh             t2, 0(s0)             t2  :zzzzzzzz00001bc6 s0  :zzzzzzzz8002f7e4 VA: xxxxxxxx PA: 08002f7e4
+  881448ns    73021 M 80001714 0 00241e03 lh             t3, 2(s0)             t3  :zzzzzzzzffffddb3 s0  :zzzzzzzz8002f7e4 VA: xxxxxxxx PA: 08002f7e6
+  881460ns    73022 M 80001714 0 00241e03 lh             t3, 2(s0)             t3  :zzzzzzzzffffddb3 s0  :zzzzzzzz8002f7e4 VA: xxxxxxxx PA: 08002f7e6
+  881472ns    73023 M 80001718 0 03228eb3 mul            t4, t0, s2            t4  :zzzzzzzz1fff4001 t0  :zzzzzzzz00007fff s2  :zzzzzzzz00003fff
+  881484ns    73024 M 80001718 0 03228eb3 mul            t4, t0, s2            t4  :zzzzzzzz1fff4001 t0  :zzzzzzzz00007fff s2  :zzzzzzzz00003fff
+  881520ns    73027 M 8000171c 0 009e8eb3 add            t4, t4, s1            t4  :zzzzzzzz1fff8001 t4  :zzzzzzzz1fff4001 s1  :zzzzzzzz00004000
+  881532ns    73028 M 8000171c 0 009e8eb3 add            t4, t4, s1            t4  :zzzzzzzz1fff8001 t4  :zzzzzzzz1fff8001 s1  :zzzzzzzz00004000
+  881544ns    73029 M 80001720 0 40fed293 srai           t0, t4, 0x40f         t0  :zzzzzzzz00003fff t4  :zzzzzzzz1fff8001
+  881556ns    73030 M 80001720 0 40fed293 srai           t0, t4, 0x40f         t0  :zzzzzzzz00003fff t4  :zzzzzzzz1fff8001
+  881592ns    73033 M 80001724 0 03230eb3 mul            t4, t1, s2            t4  :zzzzzzzz00000000 t1  :zzzzzzzz00000000 s2  :zzzzzzzz00003fff
+  881604ns    73034 M 80001724 0 03230eb3 mul            t4, t1, s2            t4  :zzzzzzzz00000000 t1  :zzzzzzzz00000000 s2  :zzzzzzzz00003fff
+  881640ns    73037 M 80001728 0 009e8eb3 add            t4, t4, s1            t4  :zzzzzzzz00004000 t4  :zzzzzzzz00000000 s1  :zzzzzzzz00004000
+  881652ns    73038 M 80001728 0 009e8eb3 add            t4, t4, s1            t4  :zzzzzzzz00004000 t4  :zzzzzzzz00004000 s1  :zzzzzzzz00004000
+  881664ns    73039 M 8000172c 0 40fed313 srai           t1, t4, 0x40f         t1  :zzzzzzzz00000000 t4  :zzzzzzzz00004000
+  881676ns    73040 M 8000172c 0 40fed313 srai           t1, t4, 0x40f         t1  :zzzzzzzz00000000 t4  :zzzzzzzz00004000
+  881712ns    73043 M 80001730 0 03238eb3 mul            t4, t2, s2            t4  :zzzzzzzz06f1643a t2  :zzzzzzzz00001bc6 s2  :zzzzzzzz00003fff
+  881724ns    73044 M 80001730 0 03238eb3 mul            t4, t2, s2            t4  :zzzzzzzz06f1643a t2  :zzzzzzzz00001bc6 s2  :zzzzzzzz00003fff
+  881760ns    73047 M 80001734 0 009e8eb3 add            t4, t4, s1            t4  :zzzzzzzz06f1a43a t4  :zzzzzzzz06f1643a s1  :zzzzzzzz00004000
+  881772ns    73048 M 80001734 0 009e8eb3 add            t4, t4, s1            t4  :zzzzzzzz06f1a43a t4  :zzzzzzzz06f1a43a s1  :zzzzzzzz00004000
+  881784ns    73049 M 80001738 0 40fed393 srai           t2, t4, 0x40f         t2  :zzzzzzzz00000de3 t4  :zzzzzzzz06f1a43a
+  881796ns    73050 M 80001738 0 40fed393 srai           t2, t4, 0x40f         t2  :zzzzzzzz00000de3 t4  :zzzzzzzz06f1a43a
+  881832ns    73053 M 8000173c 0 032e0eb3 mul            t4, t3, s2            t4  :zzzzzzzzf76ce24d t3  :zzzzzzzzffffddb3 s2  :zzzzzzzz00003fff
+  881844ns    73054 M 8000173c 0 032e0eb3 mul            t4, t3, s2            t4  :zzzzzzzzf76ce24d t3  :zzzzzzzzffffddb3 s2  :zzzzzzzz00003fff
+  881904ns    73059 M 80001740 0 009e8eb3 add            t4, t4, s1            t4  :zzzzzzzzf76d224d t4  :zzzzzzzzf76ce24d s1  :zzzzzzzz00004000
+  881916ns    73060 M 80001740 0 009e8eb3 add            t4, t4, s1            t4  :zzzzzzzzf76d224d t4  :zzzzzzzzf76d224d s1  :zzzzzzzz00004000
+  881952ns    73063 M 80001744 0 40fede13 srai           t3, t4, 0x40f         t3  :zzzzzzzzffffeeda t4  :zzzzzzzzf76d224d
+  881964ns    73064 M 80001744 0 40fede13 srai           t3, t4, 0x40f         t3  :zzzzzzzzffffeeda t4  :zzzzzzzzf76d224d
+  881976ns    73065 M 80001748 0 010e1e93 slli           t4, t3, 0x10          t4  :zzzzzzzzeeda0000 t3  :zzzzzzzzffffeeda
+  881988ns    73066 M 80001748 0 010e1e93 slli           t4, t3, 0x10          t4  :zzzzzzzzeeda0000 t3  :zzzzzzzzffffeeda
+  882000ns    73067 M 8000174c 0 01039393 slli           t2, t2, 0x10          t2  :zzzzzzzz0de30000 t2  :zzzzzzzz00000de3
+  882012ns    73068 M 8000174c 0 01039393 slli           t2, t2, 0x10          t2  :zzzzzzzz0de30000 t2  :zzzzzzzz0de30000
+  882120ns    73077 M 80001750 0 0103d393 srli           t2, t2, 0x10          t2  :zzzzzzzz00000de3 t2  :zzzzzzzz0de30000
+  882132ns    73078 M 80001750 0 0103d393 srli           t2, t2, 0x10          t2  :zzzzzzzz00000de3 t2  :zzzzzzzz00000de3
+  882168ns    73081 M 80001754 0 01d3e3b3 or             t2, t2, t4            t2  :zzzzzzzzeeda0de3 t2  :zzzzzzzz00000de3 t4  :zzzzzzzzeeda0000
+  882180ns    73082 M 80001754 0 01d3e3b3 or             t2, t2, t4            t2  :zzzzzzzzeeda0de3 t2  :zzzzzzzzeeda0de3 t4  :zzzzzzzzeeda0000
+  882408ns    73101 M 80001758 0 00062f03 lw             t5, 0(a2)             t5  :zzzzzzzz00007fff a2  :zzzzzzzz8001268c VA: xxxxxxxx PA: 08001268c
+  882420ns    73102 M 80001758 0 00062f03 lw             t5, 0(a2)             t5  :zzzzzzzz00007fff a2  :zzzzzzzz8001268c VA: xxxxxxxx PA: 08001268c
+  882432ns    73103 M 8000175c 0 01e38f8b cxmul          t6, t2, t5            t6  :zzzzzzzzf76d06f1 t2  :zzzzzzzzeeda0de3 t5  :zzzzzzzz00007fff
+  882444ns    73104 M 8000175c 0 01e38f8b cxmul          t6, t2, t5            t6  :zzzzzzzzf76d06f1 t2  :zzzzzzzzeeda0de3 t5  :zzzzzzzz00007fff
+  882456ns    73105 M 80001760 0 010f9e93 slli           t4, t6, 0x10          t4  :zzzzzzzz06f10000 t6  :zzzzzzzzf76d06f1
+  882468ns    73106 M 80001760 0 010f9e93 slli           t4, t6, 0x10          t4  :zzzzzzzz06f10000 t6  :zzzzzzzzf76d06f1
+  882504ns    73109 M 80001764 0 410ede93 srai           t4, t4, 0x410         t4  :zzzzzzzz000006f1 t4  :zzzzzzzz06f10000
+  882516ns    73110 M 80001764 0 410ede93 srai           t4, t4, 0x410         t4  :zzzzzzzz000006f1 t4  :zzzzzzzz000006f1
+  882528ns    73111 M 80001768 0 410fdf13 srai           t5, t6, 0x410         t5  :zzzzzzzzfffff76d t6  :zzzzzzzzf76d06f1
+  882540ns    73112 M 80001768 0 410fdf13 srai           t5, t6, 0x410         t5  :zzzzzzzzfffff76d t6  :zzzzzzzzf76d06f1
+  882552ns    73113 M 8000176c 0 41d28733 sub            a4, t0, t4            a4  :zzzzzzzz0000390e t0  :zzzzzzzz00003fff t4  :zzzzzzzz000006f1
+  882564ns    73114 M 8000176c 0 41d28733 sub            a4, t0, t4            a4  :zzzzzzzz0000390e t0  :zzzzzzzz00003fff t4  :zzzzzzzz000006f1
+  882576ns    73115 M 80001770 0 41e307b3 sub            a5, t1, t5            a5  :zzzzzzzz00000893 t1  :zzzzzzzz00000000 t5  :zzzzzzzzfffff76d
+  882588ns    73116 M 80001770 0 41e307b3 sub            a5, t1, t5            a5  :zzzzzzzz00000893 t1  :zzzzzzzz00000000 t5  :zzzzzzzzfffff76d
+  882600ns    73117 M 80001774 0 01d28833 add            a6, t0, t4            a6  :zzzzzzzz000046f0 t0  :zzzzzzzz00003fff t4  :zzzzzzzz000006f1
+  882612ns    73118 M 80001774 0 01d28833 add            a6, t0, t4            a6  :zzzzzzzz000046f0 t0  :zzzzzzzz00003fff t4  :zzzzzzzz000006f1
+  882624ns    73119 M 80001778 0 01e308b3 add            a7, t1, t5            a7  :zzzzzzzzfffff76d t1  :zzzzzzzz00000000 t5  :zzzzzzzzfffff76d
+  882636ns    73120 M 80001778 0 01e308b3 add            a7, t1, t5            a7  :zzzzzzzzfffff76d t1  :zzzzzzzz00000000 t5  :zzzzzzzzfffff76d
+  882672ns    73123 M 8000177c 0 00e41023 sh             a4, 0(s0)             a4  :zzzzzzzz0000390e s0  :zzzzzzzz8002f7e4 VA: xxxxxxxx PA: 08002f7e4
+  882684ns    73124 M 8000177c 0 00e41023 sh             a4, 0(s0)             a4  :zzzzzzzz0000390e s0  :zzzzzzzz8002f7e4 VA: xxxxxxxx PA: 08002f7e4
+  882792ns    73133 M 80001780 0 00f41123 sh             a5, 2(s0)             a5  :zzzzzzzz00000893 s0  :zzzzzzzz8002f7e4 VA: xxxxxxxx PA: 08002f7e6
+  882804ns    73134 M 80001780 0 00f41123 sh             a5, 2(s0)             a5  :zzzzzzzz00000893 s0  :zzzzzzzz8002f7e4 VA: xxxxxxxx PA: 08002f7e6
+  882840ns    73137 M 80001784 0 01051023 sh             a6, 0(a0)             a6  :zzzzzzzz000046f0 a0  :zzzzzzzz8002f7e0 VA: xxxxxxxx PA: 08002f7e0
+  882852ns    73138 M 80001784 0 01051023 sh             a6, 0(a0)             a6  :zzzzzzzz000046f0 a0  :zzzzzzzz8002f7e0 VA: xxxxxxxx PA: 08002f7e0
+  882864ns    73139 M 80001788 0 01151123 sh             a7, 2(a0)             a7  :zzzzzzzzfffff76d a0  :zzzzzzzz8002f7e0 VA: xxxxxxxx PA: 08002f7e2
+  882876ns    73140 M 80001788 0 01151123 sh             a7, 2(a0)             a7  :zzzzzzzzfffff76d a0  :zzzzzzzz8002f7e0 VA: xxxxxxxx PA: 08002f7e2
+  882888ns    73141 M 8000178c 0 00450513 addi           a0, a0, 4             a0  :zzzzzzzz8002f7e4 a0  :zzzzzzzz8002f7e0
+  882900ns    73142 M 8000178c 0 00450513 addi           a0, a0, 4             a0  :zzzzzzzz8002f7e4 a0  :zzzzzzzz8002f7e4
+  882984ns    73149 M 80001790 0 00440413 addi           s0, s0, 4             s0  :zzzzzzzz8002f7e8 s0  :zzzzzzzz8002f7e4
+  882996ns    73150 M 80001790 0 00440413 addi           s0, s0, 4             s0  :zzzzzzzz8002f7e8 s0  :zzzzzzzz8002f7e8
+  883032ns    73153 M 80001794 0 00b60633 add            a2, a2, a1            a2  :zzzzzzzz80012a8c a2  :zzzzzzzz8001268c a1  :zzzzzzzz00000400
+  883044ns    73154 M 80001794 0 00b60633 add            a2, a2, a1            a2  :zzzzzzzz80012a8c a2  :zzzzzzzz80012a8c a1  :zzzzzzzz00000400
+  883056ns    73155 M 80001798 0 fff68693 addi           a3, a3, -1            a3  :zzzzzzzz00000000 a3  :zzzzzzzz00000001
+  883068ns    73156 M 80001798 0 fff68693 addi           a3, a3, -1            a3  :zzzzzzzz00000000 a3  :zzzzzzzz00000000
+  883080ns    73157 M 8000179c 1 f60696e3 bnez           a3, pc + 4294967148   a3  :zzzzzzzz00000000
+  883092ns    73158 M 8000179c 1 f60696e3 bnez           a3, pc + 4294967148   a3  :zzzzzzzz00000000
